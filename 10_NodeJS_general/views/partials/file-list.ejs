@@ -1,0 +1,8 @@
+<ul class="file-list-ul">
+    <% items.forEach(item => { %>
+        <li class="file-item" data-name="<%= item.name %>" data-type="<%= item.type %>">
+            <span><%= item.type %></span>
+            <span><%= item.name %></span>
+        </li>
+    <% }) %>
+</ul>

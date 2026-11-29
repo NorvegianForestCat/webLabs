@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portrait of the Artist</title>
+</head>
+<body>
+    <script>
+        function resetForm()
+        {
+            document.getElementById("artistForm").reset();
+        }
+
+        function showArtist()
+        {
+            const artist = document.querySelector('select[name="artist"]').value || "Not specified";
+            const caption = document.querySelector('input[name="caption"]').value || "Not specified";
+            const image = document.querySelector('input[name="image"]:checked').value || "media/nodata.jpg";
+            const isItalic = document.querySelector('input[name="italic"]').checked;
+            const isUnderline = document.querySelector('input[name="underline"]').checked;
+            const isBold = document.querySelector('input[name="bold"]').checked;
+
+            const win = window.open("", "", "width=600,height=500");
+
+            win.document.open();
+            win.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Portrait of the Artist</title>
+                    <style>
+                        body
+                        {
+                            text-align: center;
+                            padding: 20px;
+                        }
+
+                        img
+                        {
+                            max-width: 50%;
+                            height: auto;
+                            border: 5px solid #ccc;
+                            margin-top: 10px;
+                        }
+
+                        p
+                        {
+                            font-style: ${isItalic ? 'italic' : ''};
+                            text-decoration: ${isUnderline ? 'underline' : ''};
+                            font-weight: ${isBold ? 'bold' : ''};
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h2>${artist}</h2>
+                    <p>${caption}</p>
+                    <img src="${image}" alt="Painting ${artist}">
+                    <br><br>
+                    <button onclick="window.close()">Close window</button>
+                </body>
+                </html>
+            `);
+
+            win.document.close();
+        }
+    </script>
+
+    <h2>Order page</h2>
+    <form id="artistForm">
+        <p>
+            <label>Artist:</label>
+            <select name="artist" required>
+                <option value="">Choose artist</option>
+                <option value="Tropinin">Tropinin</option>
+                <option value="Rembrant">Rembrant</option>
+                <option value="Ajwazowsky">Ajwazowsky</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Caption:</label>
+            <input type="text" name="caption">
+        </p>
+
+        <p>
+            <div align="left">
+                <label>Background image:</label><br>
+                <input type="radio" name="image" value="media/Tropinin.jpg" checked>Tropinin.jpg<br>
+                <input type="radio" name="image" value="media/Rembrant.jpg">Rembrant.jpg<br>
+                <input type="radio" name="image" value="media/Ajwazowski.jpg">Ajwazowsky.jpg<br>
+            </div>
+            <div>
+                <label>Text decoration:</label><br>
+                <input type="checkbox" name="underline"> italic/none<br>
+                <input type="checkbox" name="italic"> underline/none<br>
+                <input type="checkbox" name="bold"> bold/none<br>
+            </div>
+        </p>
+
+        <button type="button" onclick="resetForm()">Reset</button>
+        <button type="button" onclick="showArtist()">Show</button>
+    </form>
+</body>
+</html>

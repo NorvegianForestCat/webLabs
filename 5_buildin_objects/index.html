@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 1</title>
+</head>
+<body>
+    <h2>Task 1</h2>
+    <p id="result"></p>
+
+    <h2>Task 2</h2>
+    <p>Days until vacation:
+        <input type="text" id="daysLeft" size="5" readonly />
+    </p>
+
+    <h2>Task 3</h2>
+    <form>
+        <p>Length: <input type="number" id="length"><br><br></p>
+        <p>Width: <input type="number" id="width"><br><br></p>
+        <p><button type="button" onclick="calculateArea()">Calculate area</button><br><br></p>
+        <p>Area: <input type="text" id="areaResult" readonly></p>
+    </form>
+
+    <h2>Task 4</h2>
+    <a href="form.html">Open form</a>
+
+    <script>
+        function calculateArea() {
+            let length = Math.abs(parseFloat(document.getElementById("length").value));
+            let width = Math.abs(parseFloat(document.getElementById("width").value));
+
+            if (!isNaN(length) && !isNaN(width)) {
+                let area = length * width;
+                document.getElementById("areaResult").value = area;
+            } else {
+                alert("Enter correct numbers!");
+            }
+        }
+
+        window.onload = function () {
+            let birthDateStr = prompt("Enter birth date in format YYYY-MM-DD:");
+            let birthDate = new Date(birthDateStr);
+
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+            let dayName = days[birthDate.getDay()];
+            let dayNum = birthDate.getDate();
+            let monthName = months[birthDate.getMonth()];
+            let year = birthDate.getFullYear();
+
+            document.getElementById("result").innerText =
+                `You were born: ${dayName}, ${dayNum} ${monthName} ${year}`;
+
+            let today = new Date();
+            let currentYear = today.getFullYear();
+            let vacationStart = new Date(currentYear, 5, 1); // June - this is 5 (0-based)
+
+            // If vacations already passed, move to next year
+            if (today > vacationStart) {
+                vacationStart.setFullYear(currentYear + 1);
+            }
+
+            let diffTime = vacationStart - today;
+            let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            document.getElementById("daysLeft").value = diffDays;
+        };
+    </script>
+</body>
+</html>

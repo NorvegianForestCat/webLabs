@@ -1,0 +1,116 @@
+body {
+    padding: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ececec;
+}
+
+a {
+    display: inline-block;
+    text-decoration: none;    
+    transition: all 0.1s ease;
+    color: #000000;
+}
+
+a:hover {
+    transform: scale(1.1);
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 5;
+    text-align: center;
+    background-color: #b4f8ed;
+}
+
+.header > .buttons {
+    margin: 2em;
+    display: inline-block;
+    font-size: 2vh;
+}
+
+.header > .buttons > a {
+    margin: 1vw;
+    color: #000000;
+}
+
+.footer {
+    background-color: #575757;
+    text-align: center;
+}
+
+.footer > .content {
+    display: inline-block;
+    margin: 2em;
+    font-size: 1.5vh;
+}
+
+.footer > .content > a {
+    margin: 1vw;
+    color: #ffffff;
+}
+
+.main {
+    min-height: calc(100vh - 18em);
+    width: 100%;
+}
+.main > .content {
+    margin: 2vw;
+    padding: 2vw;
+    border-radius: 10px;
+    width: auto ;
+    
+    background-color: #ffffff;
+}
+
+.isFlexbox {
+    display: flexbox;
+}
+
+.isNotFlexbox {
+    display: flex;
+}
+
+.description {
+    font-style: italic;
+}
+
+.main > .content > .photo {
+    display: block;
+    height: auto;
+    padding-right: 2vw;
+}
+
+.big {
+    justify-content: center;
+    width: 50%;
+    height: auto;
+}
+
+.little {
+    width: 30%;
+    height: auto;
+}
+
+.main > .content > .data {
+    display: block;
+}
+
+.main > .content > .data > .name {
+    font-style: italic;
+    font-size: 1.5vw;
+}
+
+.main > .content >.headTitle {
+    display: block;
+    text-align: center;
+    justify-content: center;
+    height:auto;
+    width: 100%;
+    align-items: center;
+}
+.main > .content a:hover {
+    transform: scale(1.01);
+}

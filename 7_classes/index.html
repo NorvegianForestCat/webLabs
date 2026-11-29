@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Classes Laboratory</title>
+    <link rel="stylesheet" href="static/style.css">
+    <script src="static/script.js"></script>
+</head>
+
+<body>
+    <h2>Adding Student Information</h2>
+
+    <form onsubmit="return addStudent();">
+        <label for="lastName">Last name:</label><br/>
+        <input type="text" id="lastName" required><br/>
+        <label for="firstName">First name:</label><br/>
+        <input type="text" id="firstName" required><br/>
+        <label for="middleName">Middle name:</label><br/>
+        <input type="text" id="middleName" required><br/>
+        <label for="birthDate">Birth date:</label><br/>
+        <input type="date" id="birthDate" required><br/>
+        <label for="phone">Phone:</label><br/>
+        <input type="text" id="phone" pattern="[+]?[0-9 \-]{10,20}" required><br/>
+        <label for="email">Email:</label><br/>
+        <input type="text" id="email" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" required><br/><br/>
+
+        <input type="submit" value="Add"/>
+    </form>
+
+    <h2>Group List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Last name</th>
+                <th>First name</th>
+                <th>Middle name</th>
+                <th>Birth date</th>
+                <th>Phone</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+</body>
+</html>

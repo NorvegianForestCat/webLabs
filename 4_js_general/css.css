@@ -1,0 +1,16 @@
+table {
+    border-collapse:separate;
+    margin: 10px;
+    border: 1px solid black;
+}
+
+td {
+    width: 25px; 
+    height: 25px;
+    margin: 5px;
+}
+
+.r1 {background-color:blue;}
+.r2 {background-color:cyan;}
+.r3 {background-color:magenta;}
+.r4 {background-color:lime;}

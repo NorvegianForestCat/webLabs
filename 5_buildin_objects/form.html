@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Form</title>
+    </head>
+    <body>
+        <script>
+            function showBio() {
+                const form = document.getElementById("anketaForm");
+                const data = new FormData(form);
+
+                const fio = data.get("fio") || "Not specified";
+                const gender = data.get("gender") || "Not specified";
+                const phone = data.get("phone") || "Not specified";
+                const email = data.get("email") || "Not specified";
+                const blood = data.get("blood") || "Not specified";
+                const specialty = data.get("specialty") || "Not specified";
+
+                const bioWindow = window.open("", "", "width=600,height=500");
+
+                bioWindow.document.open();
+
+                bioWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>Bio</title>
+                    </head>
+                    <body>
+                        <div class="container">
+                            <h2>Bio</h2>
+                            <p><strong>Full name:</strong> ${fio}</p>
+                            <p><strong>Gender:</strong> ${gender}</p>
+                            <p><strong>Phone:</strong> ${phone}</p>
+                            <p><strong>Email:</strong> ${email}</p>
+                            <p><strong>Blood type:</strong> ${blood}</p>
+                            <p><strong>Specialty:</strong> ${specialty}</p>
+                            <input type="button" value="Close window" onclick="window.close();"/>
+                        </div>
+                    </body>
+                    </html>`);
+
+                bioWindow.document.close();
+            }
+        </script>
+
+        <h2>Form</h2>
+
+        <form id="anketaForm">
+            <label>Full name:</label><br>
+            <input type="text" name="fio" required><br>
+
+            <label>Gender:</label><br>
+            <select name="gender" required>
+                <option value="">Choose gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select><br>
+
+            <label>Phone:</label><br>
+            <input type="tel" name="phone"><br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email"><br>
+
+            <label>Blood type:</label><br>
+            <input type="text" name="blood"><br>
+
+            <label>Specialty:</label><br>
+            <input type="text" name="specialty"><br>
+
+            <button type="button" onclick="showBio()">Show biography</button>
+        </form>
+    </body>
+</html>

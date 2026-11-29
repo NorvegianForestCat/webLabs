@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript General Laboratory</title>
+</head>
+<link rel=stylesheet type="text/css" href="css.css">
+<body>
+    <script>
+        function task1()
+        {
+            let lastName = prompt("Enter your last name:");
+            let gender = prompt("Enter your gender (m/f):").toLowerCase();
+            let age = prompt("Enter your age:");
+
+            confirm(`You entered:
+Last name: ${lastName}
+Gender: ${gender}
+Age: ${age}
+Correct?`);
+        }
+
+        function task2() {
+            let x = parseFloat(prompt("Enter number x:"));
+            let y = parseFloat(prompt("Enter number y:"));
+            let sign = prompt("Enter operation (+, -, *, /):");
+
+            let result;
+
+            if (sign === "+")
+            {
+                result = x + y;
+            }
+            else if (sign === "-")
+            {
+                result = x - y;
+            }
+            else if (sign === "*")
+            {
+                result = x * y;
+            }
+            else if (sign === "/")
+            {
+                if (y !== 0)
+                {
+                    result = x / y;
+                }
+                else
+                {
+                    alert("Error: division by zero!");
+                    return;
+                }
+            }
+            else
+            {
+                alert("Error: unknown operation!");
+                return;
+            }
+
+            alert(`Result: ${x} ${sign} ${y} = ${result}`);
+        }
+
+        function createFirstTable()
+        {
+            let number = 10;
+            let cyan = 8;
+
+            let colorClass;
+
+            let table = "<table>";
+
+
+            for (let i = 1; i <= number; i++)
+            {
+                table += "<tr>";
+
+                for (let j = 1; j <= number; j++)
+                {
+
+                    if (cyan - j >= 0)
+                    {
+                        colorClass = "class='r1'";
+                    }
+                    else
+                    {
+                        colorClass = "class='r2'";
+                    }
+
+                    table += "<td " + colorClass + "></td>";
+                }
+
+                cyan--;
+
+                table += "</tr>";
+            }
+
+            table += "</table>";
+
+            document.getElementById("table1").innerHTML = table;
+        }
+
+        function createSecondTable() {
+            let n = 10;
+            let pattern = [1, 1, 1, 2];
+            let startIndex = 1;
+            let table = "<table>";
+
+            for (let i = 0; i < n; i++)
+            {
+                let shift = startIndex;
+                table += "<tr>";
+                for (let j = 0; j < n; j++) {
+                    let color = pattern[shift];
+                    let colorClass = color === 1 ? "class='r3'" : "class='r4'";
+                    table += "<td " + colorClass + "></td>";
+                    shift = shift < 3 ? ++shift  : 0;
+                }
+                table += "</tr>";
+                startIndex = startIndex < 3 ? ++startIndex : 0;
+            }
+            table += "</table>";
+            document.getElementById("table2").innerHTML = table;
+        }
+
+        function task3()
+        {
+            createFirstTable();
+            createSecondTable();
+        }
+    </script>
+
+    <button onclick="task1()">Run task 1</button>
+    <button onclick="task2()">Run task 2</button>
+    <button onclick="task3()">Run task 3</button>
+
+    <div id="table1"></div>
+    <div id="table2"></div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NodeJS Vault</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>NodeJS Vault</h1>
+    
+    <div class="container">
+        <div class="path-bar">
+            <span>Path</span>
+            <code id="currentPath"><%= currentPath%></code>
+        </div>
+
+        <div class="buttons">
+            <button id="btnCreateDir">Create Directory</button>
+            <button id="btnCreateFile">Create File</button>
+            <button id="btnMove">Move</button>
+            <button id="btnDelete">Delete</button>
+            <button id="btnOpen">Open</button>
+        </div>
+
+        <div class="file-list" id="file-container">
+            <h3>Contents:</h3>
+            <ul class="file-list-ul" id="file-list-ul">
+                <%- include("partials/file-list.ejs") %>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal" id="modalDir">
+        <div class="modal-content">
+            <span class="close" data-modal="modalDir">&times;</span>
+            <h3>Create Directory</h3>
+            <input type="text" id="dirName" placeholder="Directory Name">
+            <button id="btnConfirmDir">Create</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modalFile">
+        <div class="modal-content">
+            <span class="close" data-modal="modalFile">&times;</span>
+            <h3>Create File</h3>
+            <input type="text" id="fileName" placeholder="File Name">
+            <input type="text" id="fileExt" placeholder="Extension (txt)" value="txt">
+            <button id="btnConfirmFile">Create</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modalMove">
+        <div class="modal-content">
+            <span class="close" data-modal="modalMove">&times;</span>
+            <h3>Move File</h3>
+            <input type="text" id="moveFrom" placeholder="File Name">
+            <input type="text" id="moveTo" placeholder="To Directory">
+            <button id="btnConfirmMove">Move</button>
+        </div>
+    </div>
+
+    <div id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

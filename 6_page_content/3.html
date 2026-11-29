@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 3</title>
+    <style>
+        #box
+        {
+            width: 250px;
+            height: 250px;
+            background-color: red;
+            border: 10px inset darkblue;
+            margin: 50px auto;
+        }
+
+        button
+        {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+    <script>
+        let isRed = false;
+
+        function toggleColor()
+        {
+            const box = document.getElementById("box");
+            const button = document.getElementById("toggleButton");
+
+            if (!isRed)
+            {
+                box.style.backgroundColor = "lightblue";
+                button.textContent = "Red";
+                isRed = true;
+            }
+            else
+            {
+                box.style.backgroundColor = "red";
+                button.textContent = "Blue";
+                isRed = false;
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="box"></div>
+    <button id="toggleButton" onclick="toggleColor()">Blue</button>
+</body>
+</html>

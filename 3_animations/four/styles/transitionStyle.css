@@ -1,0 +1,34 @@
+/*Transition styles*/
+
+.Transition-hexagon {
+	width: 100px;
+	height: 50px;
+	background: #000000;
+	position: relative;
+
+    transition-property: transform opacity;
+    transition-duration: 5s;
+    transition-timing-function: linear;
+}
+
+.Transition-hexagon:before {
+	content: "";
+	position: absolute;
+	top: -25px; 
+	border-left: 50px solid transparent;
+	border-right: 50px solid transparent;
+	border-bottom: 25px solid #000000;
+}
+.Transition-hexagon:after {
+	content: "";
+	position: absolute;
+	bottom: -25px; 
+	border-left: 50px solid transparent;
+	border-right: 50px solid transparent;
+	border-top: 25px solid #000000;
+}
+
+.Transition-hexagon:hover {
+    transform: skewX(30deg);
+    opacity: 50%;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 5</title>
+    <style>
+		body 
+        {
+			margin: 0;
+			display: flex;
+			justify-content: center;
+			align-items: start;
+			height: 100vh;
+			background-color: rgb(29, 28, 28);
+			overflow: hidden;
+		}
+
+		.container 
+        {
+			position: relative;
+			width: 50%;
+		}
+
+		#background 
+        {
+			width: 100%;
+			display: block;
+		}
+
+		#moving 
+        {
+			position: absolute;
+			width: 50px;
+			height: 50px;
+			top: 0;
+			left: 0;
+		}
+
+    </style>
+</head>
+<body>
+    <script>
+        let x = 0, y = 0;
+        const dx = 50, dy = 50;
+        let direction = 1;
+    
+        function move() 
+        {
+            const background = document.getElementById("background");
+            const moving = document.getElementById("moving");
+    
+            const backgroundWidth = background.offsetWidth;
+            const backgroundHeight = background.offsetHeight;
+            const size = 50;
+    
+            y += dy * direction;
+    
+            if (y <= 0 && direction === -1) 
+            {
+                y = 0;
+                direction = 1;
+                x += dx;
+            }
+    
+            if (x + size > backgroundWidth) 
+            {
+                x = 0;
+                y = 0;
+                direction = 1;
+            }
+            if (y + size >= backgroundHeight) 
+            {
+                y = backgroundHeight - size;
+                direction = -1;
+                x += dx;
+            }
+    
+            moving.style.left = x + "px";
+            moving.style.top = y + "px";
+    
+            setTimeout(move, 500);
+        }
+    
+        window.onload = () => {
+            move();
+        };
+    </script>
+    
+    <div class="container">
+        <img id="background" src="media/background.jpg" />
+        <img id="moving" src="media/small.png" style="left: 0; top: 0;" />
+    </div>
+</body>
+</html>

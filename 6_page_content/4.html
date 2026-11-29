@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 4</title>
+    <style>
+        body
+        {
+            background-color: darkblue;
+            color: white;
+            font-size: 22px;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        table
+        {
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        td
+        {
+            text-align: center;
+            padding: 10px;
+        }
+
+        img
+        {
+            width: 200px;
+            height: 200px;
+        }
+
+        .frame1
+        {
+            border: 20px outset #ffA089;
+            padding: 5px;
+        }
+
+        .frame2
+        {
+            border: 20px outset #89ffA0;
+            padding: 5px;
+        }
+
+        button
+        {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+    <script>
+        function toggleImage(id, buttonId)
+        {
+            const image = document.getElementById(id);
+            const button = document.getElementById(buttonId);
+
+            if (image.style.visibility === "hidden")
+            {
+                image.style.visibility = "visible";
+                button.textContent = "Hide me";
+            }
+            else
+            {
+                image.style.visibility = "hidden";
+                button.textContent = "Show me";
+            }
+        }
+    </script>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>
+                <img id="image1" class="frame1" src="media/hippo.jpg" alt="Hippopotamus">
+                <br>
+                <button id="button1" onclick="toggleImage('image1', 'button1')">Hide me</button>
+            </td>
+            <td>
+                <img id="image2" class="frame2" src="media/shark.jpg" alt="Shark">
+                <br>
+                <button id="button2" onclick="toggleImage('image2', 'button2')">Hide me</button>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
