@@ -12,6 +12,11 @@ const images = Array.from({ length: imageCount }, (_, i) => {
 let currentIndex = 0;
 
 async function loadImage(url) {
+    /** Load an image from a URL and return its object URL.
+     *  @param {string} url - The URL of the image to load
+     *  @returns {Promise<string>} A promise resolving to the object URL of the loaded image
+     *  @throws {Error} If the image fails to load, an error is thrown
+     */
     try {
         const response = await fetch(url);
 
@@ -27,6 +32,10 @@ async function loadImage(url) {
 }
 
 async function displayImage() {
+    /** Display the current image in the image container.
+     *  @returns {Promise<void>} A promise resolving when the image is displayed
+     *  @throws {Error} If there are no images to display, an error is logged
+     */
     if (images.length === 0) {
         console.error("No images to display.");
         return;
